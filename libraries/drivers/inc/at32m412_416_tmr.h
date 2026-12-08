@@ -5,20 +5,7 @@
   **************************************************************************
   *
   * Copyright (c) 2025, Artery Technology, All rights reserved.
-  *
-  * The software Board Support Package (BSP) that is made available to
-  * download from Artery official website is the copyrighted work of Artery.
-  * Artery authorizes customers to use, copy, and distribute the BSP
-  * software and its related documentation for the purpose of design and
-  * development in conjunction with Artery microcontrollers. Use of the
-  * software is governed by this copyright notice and the following disclaimer.
-  *
-  * THIS SOFTWARE IS PROVIDED ON "AS IS" BASIS WITHOUT WARRANTIES,
-  * GUARANTEES OR REPRESENTATIONS OF ANY KIND. ARTERY EXPRESSLY DISCLAIMS,
-  * TO THE FULLEST EXTENT PERMITTED BY LAW, ALL EXPRESS, IMPLIED OR
-  * STATUTORY OR OTHER WARRANTIES, GUARANTEES OR REPRESENTATIONS,
-  * INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY,
-  * FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+  * SPDX-License-Identifier: BSD-3-Clause
   *
   **************************************************************************
   */
@@ -316,9 +303,9 @@ typedef enum
   TMR_SELECT_CHANNEL_3                   = 0x04, /*!< tmr channel select channel 3 */
   TMR_SELECT_CHANNEL_3C                  = 0x05, /*!< tmr channel select channel 3 complementary */
   TMR_SELECT_CHANNEL_4                   = 0x06, /*!< tmr channel select channel 4 */
-  TMR_SELECT_CHANNEL_5                   = 0x07, /*!< tmr channel select channel 5 */
-  TMR_SELECT_CHANNEL_6                   = 0x08, /*!< tmr channel select channel 5 */
-  TMR_SELECT_CHANNEL_4C                  = 0x09, /*!< tmr channel select channel 4 complementary */
+  TMR_SELECT_CHANNEL_4C                  = 0x07, /*!< tmr channel select channel 4 complementary */
+  TMR_SELECT_CHANNEL_5                   = 0x08, /*!< tmr channel select channel 5 */
+  TMR_SELECT_CHANNEL_6                   = 0x09, /*!< tmr channel select channel 6 */
   TMR_SELECT_CHANNEL_1A                  = 0x0A, /*!< tmr channel select channel 1 asymmetrical data register*/
   TMR_SELECT_CHANNEL_2A                  = 0x0B, /*!< tmr channel select channel 2 asymmetrical data register*/
   TMR_SELECT_CHANNEL_3A                  = 0x0C, /*!< tmr channel select channel 3 asymmetrical data register*/
@@ -716,7 +703,7 @@ typedef struct
       __IO uint32_t c3ios                : 1; /* [12] */
       __IO uint32_t c3cios               : 1; /* [13] */
       __IO uint32_t c4ios                : 1; /* [14] */
-      __IO uint32_t reserved2            : 1; /* [15] */
+      __IO uint32_t c4cios               : 1; /* [15] */
       __IO uint32_t c5ios                : 1; /* [16] */
       __IO uint32_t reserved3            : 1; /* [17] */
       __IO uint32_t c6ios                : 1; /* [18] */
@@ -799,8 +786,8 @@ typedef struct
       __IO uint32_t c4rf                 : 1; /* [12] */
       __IO uint32_t sbrkif               : 1; /* [13] */
       __IO uint32_t reserved1            : 2; /* [15:14] */
-      __IO uint32_t c5rf                 : 1; /* [16] */
-      __IO uint32_t c6rf                 : 1; /* [17] */
+      __IO uint32_t c5if                 : 1; /* [16] */
+      __IO uint32_t c6if                 : 1; /* [17] */
       __IO uint32_t reserved2            : 14;/* [31:18] */
     } ists_bit;
   };

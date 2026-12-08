@@ -5,20 +5,7 @@
   **************************************************************************
   *
   * Copyright (c) 2025, Artery Technology, All rights reserved.
-  *
-  * The software Board Support Package (BSP) that is made available to
-  * download from Artery official website is the copyrighted work of Artery.
-  * Artery authorizes customers to use, copy, and distribute the BSP
-  * software and its related documentation for the purpose of design and
-  * development in conjunction with Artery microcontrollers. Use of the
-  * software is governed by this copyright notice and the following disclaimer.
-  *
-  * THIS SOFTWARE IS PROVIDED ON "AS IS" BASIS WITHOUT WARRANTIES,
-  * GUARANTEES OR REPRESENTATIONS OF ANY KIND. ARTERY EXPRESSLY DISCLAIMS,
-  * TO THE FULLEST EXTENT PERMITTED BY LAW, ALL EXPRESS, IMPLIED OR
-  * STATUTORY OR OTHER WARRANTIES, GUARANTEES OR REPRESENTATIONS,
-  * INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY,
-  * FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+  * SPDX-License-Identifier: BSD-3-Clause
   *
   **************************************************************************
   */
@@ -383,6 +370,7 @@ void tmr_output_channel_config(tmr_type *tmr_x, tmr_channel_select_type tmr_chan
     case TMR_SELECT_CHANNEL_4:
       tmr_x->cctrl_bit.c4en = FALSE;
       tmr_x->ctrl2_bit.c4ios = tmr_output_struct->oc_idle_state;
+      tmr_x->ctrl2_bit.c4cios = tmr_output_struct->occ_idle_state;
       tmr_x->cm2_output_bit.c4c = FALSE;
       tmr_x->cm2_output_bit.c4octrl = cxoctrl_bit2_0;
       tmr_x->cm2_output_bit.c4octrl_3 = cxoctrl_bit3;
@@ -425,6 +413,7 @@ void tmr_output_channel_config(tmr_type *tmr_x, tmr_channel_select_type tmr_chan
   *         - TMR_SELECT_CHANNEL_3
   *         - TMR_SELECT_CHANNEL_4
   *         - TMR_SELECT_CHANNEL_5
+  *         - TMR_SELECT_CHANNEL_6
   * @param  oc_mode
   *         this parameter can be one of the following values:
   *         - TMR_OUTPUT_CONTROL_OFF
